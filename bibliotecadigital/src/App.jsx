@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { Button } from "./components/ui/button";
+
 import ReservationForm from "./components/ReservationForm";
 import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
@@ -12,6 +14,7 @@ import { books, genres } from "./data/books";
 function App() {
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
   const [emprestimos, setEmprestimos] = useState([]);
+  const [temaEscuro, setTemaEscuro] = useState(false);
 
   const livrosFiltrados = generoAtivo === "Todos"
     ? books
@@ -38,7 +41,23 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div
+      className={`min-h-screen transition-colors duration-300 ${
+        temaEscuro
+          ? "dark bg-gray-900 text-white"
+          : "bg-gray-100 text-gray-900"
+      }`}
+    >
+
+      <div className="flex justify-end px-4 pt-4">
+        <Button
+          variant="outline"
+          onClick={() => setTemaEscuro(!temaEscuro)}
+          className="bg-white text-gray-900 dark:bg-gray-800 dark:text-white"
+        >
+          {temaEscuro ? "☀️ Tema claro" : "🌙 Tema escuro"}
+        </Button>
+      </div>
 
       <Header totalEmprestimos={emprestimos.length} />
 
