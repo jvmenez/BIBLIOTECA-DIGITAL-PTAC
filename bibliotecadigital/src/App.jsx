@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import ReservationForm from "./components/ReservationForm";
 import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
 import BookGrid from "./components/BookGrid";
@@ -59,6 +60,8 @@ function App() {
           emprestimos={emprestimos}
           devolver={devolver}
         />
+
+        <ReservationForm />
 
       </main>
 
