@@ -8,6 +8,8 @@ import FilterBar from "./components/FilterBar";
 import BookGrid from "./components/BookGrid";
 import LoanPanel from "./components/LoanPanel";
 import Footer from "./components/Footer";
+import ActivityPanel from "./components/ActivityPanel";
+import { emit } from "./lib/eventBus";
 
 import { books, genres } from "./data/books";
 

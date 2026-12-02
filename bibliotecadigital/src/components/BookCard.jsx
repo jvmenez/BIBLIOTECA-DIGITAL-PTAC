@@ -1,3 +1,4 @@
+import ConsultaDisponibilidade from "./ConsultaDisponibilidade";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 
@@ -28,6 +29,7 @@ function BookCard({ book, emprestar, emprestado }) {
         </p>
 
         <Button
+        
           className="w-full"
           onClick={() => emprestar(book)}
           disabled={!available || emprestado}
