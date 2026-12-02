@@ -1,37 +1,23 @@
-function BookCard({ book }) {
-  const { title, author, genre, pages, available } = book;
+import BookCard from "./BookCard";
 
+function BookGrid({ books }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow hover:shadow-lg transition group">
+    <section className="p-4">
 
-      <div className="bg-blue-100 dark:bg-blue-900 h-40 rounded-lg flex items-center justify-center mb-4 group-hover:scale-105 transition">
-        <span className="text-4xl font-bold text-blue-700 dark:text-blue-200">
-          {title.charAt(0)}
-        </span>
-      </div>
-
-      <h2 className="text-lg font-bold text-gray-800 dark:text-white">
-        {title}
+      <h2 className="text-2xl font-bold mb-6 dark:text-white">
+        Nosso catálogo
       </h2>
 
-      <p className="text-gray-600 dark:text-gray-300">
-        {author}
-      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
-      <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-        Gênero: {genre}
-      </p>
+        {books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
 
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        Páginas: {pages}
-      </p>
+      </div>
 
-      <p className={available ? "text-green-600 mt-2" : "text-red-600 mt-2"}>
-        {available ? "Disponível" : "Indisponível"}
-      </p>
-
-    </div>
+    </section>
   );
 }
 
-export default BookCard;
+export default BookGrid;
