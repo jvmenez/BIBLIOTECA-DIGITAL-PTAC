@@ -1,6 +1,6 @@
 import BookCard from "./BookCard";
 
-function BookGrid({ books }) {
+function BookGrid({ books, emprestar, emprestimos }) {
   return (
     <section className="p-4">
 
@@ -11,7 +11,14 @@ function BookGrid({ books }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
         {books.map((book) => (
-          <BookCard key={book.id} book={book} />
+          <BookCard
+            key={book.id}
+            book={book}
+            emprestar={emprestar}
+            emprestado={emprestimos.some(
+              (item) => item.id === book.id
+            )}
+          />
         ))}
 
       </div>

@@ -1,23 +1,45 @@
-import BookCard from "./BookCard";
+function BookCard({ book, emprestar, emprestado }) {
+  const { id, title, author, genre, pages, available } = book;
 
-function BookGrid({ books }) {
   return (
-    <section className="p-4">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow hover:shadow-lg transition group">
 
-      <h2 className="text-2xl font-bold mb-6 dark:text-white">
-        Nosso catálogo
-      </h2>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
-
+      <div className="bg-blue-100 dark:bg-blue-900 h-40 rounded-lg flex items-center justify-center mb-4 group-hover:scale-105 transition">
+        <span className="text-4xl font-bold text-blue-700 dark:text-blue-200">
+          {title.charAt(0)}
+        </span>
       </div>
 
-    </section>
+      <h2 className="text-lg font-bold text-gray-800 dark:text-white">
+        {title}
+      </h2>
+
+      <p className="text-gray-600 dark:text-gray-300">
+        {author}
+      </p>
+
+      <p className="text-sm text-gray-500 mt-2">
+        Gênero: {genre}
+      </p>
+
+      <p className="text-sm text-gray-500">
+        Páginas: {pages}
+      </p>
+
+      <button
+        onClick={() => emprestar(book)}
+        disabled={!available || emprestado}
+        className="mt-4 w-full p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+      >
+        {emprestado
+          ? "Emprestado"
+          : available
+            ? "Emprestar"
+            : "Indisponível"}
+      </button>
+
+    </div>
   );
 }
 
-export default BookGrid;
+export default BookCard;
